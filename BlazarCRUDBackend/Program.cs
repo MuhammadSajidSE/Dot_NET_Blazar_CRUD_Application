@@ -1,11 +1,26 @@
+using BlazarCRUDBackend.Context;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+var constr = builder.Configuration.GetConnectionString("Constring");
+builder.Services.AddDbContext<BlazorDBContext>(options => options.UseSqlServer(constr));
+
+// ? Correct CORS setup
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("BlazorCRUD", policyBuilder =>
+    {
+        policyBuilder.WithOrigins("https://localhost:7294") // Blazor WASM origin
+                     .AllowAnyHeader()
+                     .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
@@ -17,6 +32,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("BlazorCRUD"); // ? Must come BEFORE MapControllers
 
 app.UseAuthorization();
 

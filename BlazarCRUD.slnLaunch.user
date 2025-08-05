@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "BlazarCRUDBackend\\BlazarCRUDBackend.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BlazarCRUDFrontend\\BlazarCRUDFrontend.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
